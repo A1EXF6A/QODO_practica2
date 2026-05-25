@@ -1,0 +1,16 @@
+services:
+  ts-api:
+    build: .
+    container_name: ts-qodo-demo
+    ports:
+      - "3000:3000"
+    environment:
+      - OPENROUTER_API_KEY=${OPENROUTER_API_KEY}
+      - PORT=3000
+      - NODE_ENV=development
+      - JWT_SECRET=super_secret_safe_key_for_testing_purposes_123
+    volumes:
+      - .:/app
+      - /app/node_modules
+    stdin_open: true
+    tty: true
